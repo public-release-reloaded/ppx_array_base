@@ -120,8 +120,8 @@ let structure_item t loc ~function_name ~function_implementation =
       ~loc
       (List.map
          annotations
-         ~f:(fun (type_, kind) : Ppxlib_jane.Ast_builder.Default.function_param ->
-           { pparam_loc = loc; pparam_desc = Pparam_newtype (type_, kind) }))
+         ~f:(fun (type_, _kind) : Ppxlib_jane.Ast_builder.Default.function_param ->
+           { pparam_loc = loc; pparam_desc = Pparam_newtype type_ }))
       (function_implementation ~input_type ~output_type)
   in
   let function_name = ppat_var ~loc (Loc.make ~loc function_name) in

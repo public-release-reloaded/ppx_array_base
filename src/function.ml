@@ -24,7 +24,7 @@ let module_ : t -> (module Function_types.S) = function
   | Fold -> (module Fold)
 ;;
 
-let none = Ppx_helpers.ghoster#location Location.none
+let _none = Ppx_helpers.ghoster#location Location.none
 let output_kinds = "output_kinds"
 
 let maybe_overwrite_output_kinds ({ ptyp_attributes; ptyp_loc; _ } as type_) =
@@ -91,7 +91,7 @@ let extensions t surface_type =
   rule t surface_type ~implementation ~interface
 ;;
 
-let attributes t surface_type = []
+let attributes _t _surface_type = []
 
 module For_deriving = struct
   type function_ = t
